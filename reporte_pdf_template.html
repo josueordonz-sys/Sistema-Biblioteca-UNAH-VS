@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Exportación</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #333; margin: 0; padding: 10px; }
+        
+        .divider { border-top: 2px solid #004b93; margin-top: 15px; margin-bottom: 15px; }
+        
+        .info-box { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .info-box td { padding: 6px 12px; background-color: #f5f7fa; border: 1px solid #e2e8f0; font-size: 13px; }
+        .info-label { font-weight: bold; color: #4a5568; border-left: 3px solid #004b93 !important; }
+
+        .desc-text { font-size: 12px; color: #4a5568; margin-bottom: 15px; line-height: 1.5; }
+
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; }
+        .data-table th { background-color: #004b93; color: white; padding: 10px; text-align: left; font-weight: 600; border: 1px solid #004b93; }
+        .data-table td { padding: 9px 10px; border: 1px solid #cbd5e1; text-align: left; }
+        .data-table tr:nth-child(even) { background-color: #f8fafc; }
+
+        .estado-activo { color: #16a34a; font-weight: bold; }
+        .estado-inactivo { color: #dc2626; font-weight: bold; }
+
+        .summary-wrapper { width: 100%; margin-top: 25px; }
+        .summary-box { float: right; width: 280px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; font-size: 13px; }
+        .summary-title { font-weight: bold; margin-bottom: 6px; color: #1e293b; }
+        .summary-item { margin: 4px 0; color: #475569; }
+
+        .footer-sign { width: 100%; margin-top: 90px; font-size: 12px; }
+        .line-sign { width: 250px; border-top: 1px solid #333; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px; border-bottom: 3px solid #004b87; padding-bottom: 10px;">
+        <tr>
+            <td style="width: 15%; text-align: left; vertical-align: middle;">
+                <img src="{{ logo_sb }}" style="width: 85px; height: auto;" alt="Logo SB">
+            </td>
+            
+            <td style="width: 70%; text-align: center; vertical-align: middle; font-family: Arial, sans-serif;">
+                <h1 style="color: #004b87; font-size: 22px; margin: 0; font-weight: bold; text-transform: uppercase;">Sistema Bibliotecario UNAH-Cortés</h1>
+                <h2 style="color: #333; font-size: 16px; margin: 5px 0 2px 0; font-weight: bold;">Reporte General de Usuarios Registrados</h2>
+                <p style="color: #666; font-size: 11px; margin: 0;">Universidad Nacional Autónoma de Honduras - Campus Cortés</p>
+            </td>
+            
+            <td style="width: 15%; text-align: right; vertical-align: middle;">
+                <img src="{{ logo_unah }}" style="width: 110px; height: auto;" alt="Logo UNAH">
+            </td>
+        </tr>
+    </table>
+
+    <table class="info-box">
+        <tr>
+            <td class="info-label" width="15%">Fecha de emisión:</td>
+            <td width="35%">{{ fecha_emision }}</td>
+            <td class="info-label" width="15%">Hora:</td>
+            <td width="35%">05:37 p. m.</td>
+        </tr>
+        <tr>
+            <td class="info-label">Generado por:</td>
+            <td>Administrador</td>
+            <td class="info-label">Tipo de reporte:</td>
+            <td>Padrón general de usuarios del sistema</td>
+        </tr>
+    </table>
+
+    <p class="desc-text">
+        Este reporte presenta el listado de usuarios y estudiantes registrados formalmente dentro de la plataforma bibliotecaria del campus, detallando sus credenciales institucionales, carrera asignada, fecha de alta y estado actual de vigencia.
+    </p>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th width="5%">N°</th>
+                <th width="30%">Nombre de Usuario</th>
+                <th width="15%">N° de Cuenta</th>
+                <th width="25%">Correo Institucional</th>
+                <th width="15%">Carrera</th>
+                <th width="10%">Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in usuarios %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ u.primer_nombre or '' }} {{ u.segundo_nombre or '' }} {{ u.primer_apellido or '' }} {{ u.segundo_apellido or '' }}</td>
+                <td>{{ u.numero_cuenta }}</td>
+                <td>{{ u.correo_institucional }}</td>
+                <td>{{ u.carrera.nombre_carrera if u.carrera else '' }}</td>
+                <td>
+                    <span class="{{ 'estado-activo' if u.estado == 'Activo' else 'estado-inactivo' }}">
+                        {{ u.estado }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="summary-wrapper">
+        <div class="summary-box">
+            <div class="summary-title">Total de usuarios registrados: {{ total_registros }}</div>
+            <div class="summary-item">Usuarios activos: {{ activos }}</div>
+            <div class="summary-item">Usuarios inactivos: {{ inactivos }}</div>
+        </div>
+    </div>
+
+    <div class="footer-sign">
+        <div class="line-sign"></div>
+        <div>Responsable del sistema bibliotecario</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inicio de Sesión | UNAH</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ICONOS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    font-family:'Inter',sans-serif;
+}
+
+/* =========================
+   COLORES INSTITUCIONALES UNAH
+========================= */
+:root{
+    --azul-principal:#0B2D91;
+    --azul-oscuro:#092466;
+    --azul-claro:#1E4ED8;
+    --dorado:#C8A44D;
+    --blanco:#ffffff;
+    --gris:#f4f6fb;
+    --texto:#1e293b;
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+    background:
+    linear-gradient(rgba(9,36,102,0.88), rgba(11,45,145,0.90)),
+    url('img/biblioteca-bg.jpg') center/cover no-repeat;
+    
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+}
+
+/* EFECTO SUAVE DE FONDO */
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.04);
+    border-radius:50%;
+    top:-150px;
+    right:-120px;
+    filter:blur(10px);
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:350px;
+    height:350px;
+    background:rgba(200,164,77,0.08);
+    border-radius:50%;
+    bottom:-120px;
+    left:-100px;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+.login-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+/* =========================
+   TARJETA
+========================= */
+.login-card{
+    width:100%;
+    max-width:440px;
+    background:rgba(255,255,255,0.97);
+    border-radius:28px;
+    padding:45px 38px;
+    box-shadow:
+    0 15px 45px rgba(0,0,0,0.20);
+    
+    text-align:center;
+    animation:fadeIn .7s ease;
+    border-top:6px solid var(--dorado);
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo{
+    width:150px;
+    margin-bottom:20px;
+}
+
+/* =========================
+   TITULO
+========================= */
+.login-card h2{
+    color:var(--azul-oscuro);
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:10px;
+    letter-spacing:-0.5px;
+}
+
+/* LINEA DECORATIVA */
+.linea{
+    width:70px;
+    height:4px;
+    background:var(--dorado);
+    border-radius:10px;
+    margin:0 auto 22px auto;
+}
+
+/* TEXTO */
+.login-card p{
+    color:#5b6475;
+    font-size:15px;
+    margin-bottom:30px;
+    line-height:1.5;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.input-group{
+    position:relative;
+    margin-bottom:22px;
+}
+
+.input-group > i{
+    position:absolute;
+    top:50%;
+    left:18px;
+    transform:translateY(-50%);
+    color:var(--azul-principal);
+    font-size:15px;
+}
+.toggle-password{
+    position:absolute;
+    top:50%;
+    right:18px;
+    transform:translateY(-50%);
+    cursor:pointer;
+    z-index:10;
+}
+
+.toggle-password i{
+    color:#64748b;
+    font-size:15px;
+}
+
+.toggle-password:hover i{
+    color:var(--azul-principal);
+}
+
+.input-group input{
+    width:100%;
+    height:58px;
+    border:1.5px solid #d9e2f2;
+    border-radius:14px;
+    padding:0 50px 0 50px; /* antes era 0 18px 0 50px */
+    font-size:15px;
+    background:#f9fbff;
+    color:var(--texto);
+    transition:all .3s ease;
+    outline:none;
+}
+
+.input-group input::placeholder{
+    color:#8a94a6;
+}
+
+.input-group input:focus{
+    border-color:var(--azul-principal);
+    background:white;
+    box-shadow:0 0 0 4px rgba(11,45,145,0.10);
+}
+
+/* =========================
+   BOTON
+========================= */
+button{
+    width:100%;
+    height:58px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(
+        135deg,
+        var(--azul-principal),
+        var(--azul-claro)
+    );
+    color:white;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition:all .3s ease;
+    box-shadow:0 10px 22px rgba(11,45,145,0.25);
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(11,45,145,0.30);
+}
+
+/* =========================
+   LINK
+========================= */
+.forgot{
+    display:inline-block;
+    margin-top:22px;
+    color:var(--azul-principal);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s ease;
+}
+
+.forgot:hover{
+    color:var(--azul-claro);
+    text-decoration:underline;
+}
+
+/* =========================
+   FOOTER TEXTO
+========================= */
+.footer-text{
+    margin-top:30px;
+    font-size:13px;
+    color:#7b8495;
+}
+.flash-messages{
+    list-style:none;
+    padding:0;
+    margin:0 0 18px 0;
+}
+
+.flash-messages li{
+    background:#fee2e2;
+    color:#b91c1c;
+    border:1px solid #fecaca;
+    padding:12px;
+    border-radius:10px;
+    font-size:14px;
+    text-align:center;
+    animation:fadeIn .3s ease;
+}
+
+/* =========================
+   ANIMACION
+========================= */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+
+    .login-card{
+        padding:40px 25px;
+        border-radius:24px;
+    }
+
+    .login-card h2{
+        font-size:25px;
+    }
+
+    .logo{
+        width:105px;
+    }
+}
+
+@media(max-width:480px){
+
+    body{
+        padding:15px;
+    }
+
+    .login-card{
+        padding:35px 20px;
+    }
+
+    .login-card h2{
+        font-size:22px;
+    }
+
+    .input-group input{
+        height:54px;
+        font-size:14px;
+    }
+
+    button{
+        height:54px;
+        font-size:14px;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h2>Inicio de Sesión</h2>
+        <div class="linea"></div>
+
+        <p>
+            Ingrese sus credenciales institucionales para acceder al sistema.
+        </p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="email"
+       name="correo"
+       placeholder="Ingrese su correo"
+       required>
+            </div>
+
+            <div class="input-group">
+    <i class="fa-solid fa-lock"></i>
+
+    <input type="password"
+           id="password"
+           name="password"
+           placeholder="Ingrese su contraseña"
+           required>
+
+    <span class="toggle-password" onclick="togglePassword()">
+        <i id="eyeIcon" class="fa-solid fa-eye"></i>
+    </span>
+</div>
+            {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for message in messages %}
+        <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+
+            <button type="submit">
+                INICIAR SESIÓN
+            </button>
+
+
+            <a href="{{ url_for('recuperar_password') }}" class="forgot">
+                ¿Has olvidado tu contraseña?
+            </a>
+
+
+        </form>
+
+        <div class="footer-text">
+            Universidad Nacional Autónoma de Honduras
+        </div>
+
+    </div>
+
+</div>
+<script>
+function togglePassword(){
+    const password = document.getElementById("password");
+    const icon = document.getElementById("eyeIcon");
+
+    if(password.type === "password"){
+        password.type = "text";
+        icon.classList.replace("fa-eye","fa-eye-slash");
+    }else{
+        password.type = "password";
+        icon.classList.replace("fa-eye-slash","fa-eye");
+    }
+}
+</script>
+</body>
+</html>

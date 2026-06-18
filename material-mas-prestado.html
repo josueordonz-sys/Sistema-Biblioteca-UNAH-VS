@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material más prestado por período</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body class="panel-body">
+  <div class="page-simple">
+    <header class="top-page-title azul-fuerte">
+      <button class="btn-menu blanco">☰</button>
+      <h1>Material más prestado por período</h1>
+    </header>
+
+    <section class="usuarios-contenedor">
+      <div class="usuarios-toolbar">
+        <div class="busqueda-area">
+          <span class="lupa">⌕</span>
+          <input type="text" placeholder="Buscar material por título" />
+        </div>
+
+        <div class="filtros-area">
+          <select>
+            <option>Filtrar por período</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+          </select>
+          <select>
+            <option>Filtrar por año</option>
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+          <select>
+            <option>Filtrar por código</option>
+          </select>
+          <select>
+            <option>Filtrar por categoría</option>
+            <option>Literatura</option>
+            <option>Economía</option>
+            <option>Ciencias</option>
+          </select>
+        </div>
+
+        <div class="exportar-area">
+          <button class="mini-btn"><img src="img/excel.png" alt="Excel" /></button>
+          <button class="mini-btn"><img src="img/word.png" alt="Word" /></button>
+          <button class="mini-btn"><img src="img/pdf.png" alt="PDF" /></button>
+        </div>
+
+        <div class="acciones-area">
+          <button class="accion-btn dorado" title="Editar">✎</button>
+          <a href="panel.html" class="accion-btn dorado" title="Volver">↺</a>
+        </div>
+      </div>
+
+      <div class="tabla-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Ilustración</th>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Categoría</th>
+              <th>Veces Prestado</th>
+              <th>Período</th>
+              <th>Año</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>LIT-001</td>
+              <td class="celda-ilustracion">Sin imagen</td>
+              <td>Cien años de soledad</td>
+              <td>Gabriel García Márquez</td>
+              <td>Literatura</td>
+              <td>14</td>
+              <td>3</td>
+              <td>2025</td>
+            </tr>
+            <tr>
+              <td>ECO-002</td>
+              <td class="celda-ilustracion">Sin imagen</td>
+              <td>Introducción a la Economía</td>
+              <td>Gregory Mankiw</td>
+              <td>Economía</td>
+              <td>8</td>
+              <td>1</td>
+              <td>2025</td>
+            </tr>
+            <tr>
+              <td>BIO-003</td>
+              <td class="celda-ilustracion">Sin imagen</td>
+              <td>Biología</td>
+              <td>Neil A. Campbell</td>
+              <td>Ciencias</td>
+              <td>12</td>
+              <td>2</td>
+              <td>2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
